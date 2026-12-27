@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Minecraft item: minecraft:block/lectern</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#17191e;color:#e8e8e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#20242c}
+.item-stage{position:relative;width:256px;height:256px;perspective:none;overflow:visible}
+.item-world{position:absolute;left:50%;top:50%;width:1px;height:1px;transform-style:preserve-3d}
+.model-transform,.definition-transform,.element,.generated-sprite{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.face-clip{position:absolute;left:0;top:0;overflow:hidden;transform-style:preserve-3d}
+.face-texture{position:absolute;max-width:none;max-height:none;image-rendering:pixelated;}
+.face-texture-animation-next{pointer-events:none}
+.generated-sprite{width:80px;height:80px;left:-40px;top:-40px;transform:translateZ(0);}
+.generated-sprite img{position:absolute;inset:0;width:80px;height:80px;object-fit:contain;image-rendering:pixelated;backface-visibility:hidden;}
+.generated-sprite .generated-front{filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35))}
+.generated-edge{position:absolute;inset:0;transform:translateZ(0);opacity:.22;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain}
+.empty-model{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-size:13px;color:#bbb;white-space:nowrap}
+.warnings{position:fixed;right:18px;bottom:18px;max-width:min(560px,45vw);font-size:12px;color:#e5c987;background:#20242c;border:1px solid #555;border-radius:8px;padding:8px 12px}
+.warnings summary{cursor:pointer}
+.warnings ul{margin:8px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+<div class="item-stage"><div class="item-world"><div class="model-transform" style="transform:translate3d(0px,0px,0px) rotateX(-30deg) rotateY(225deg) rotateZ(0deg) scale3d(0.6,0.6,0.6);">
+      <div class="definition-transform" style="transform:none;"><div class="element" style=""><div class="face-clip" data-face="up"  style="left:-64px;top:-64px;width:128px;height:128px;transform:translate3d(0px,48px,0px) rotateX(90deg);">
+      <img class="face-texture" alt="up face block/lectern_base" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAG1BMVEW4lF+1jVCmgk1nUCx+YjeWdEF+GhqaIyPBn2pPuI4fAAAAaElEQVR42kWMQY4DQQyEgFHv+v8f7ijWSOGA5UMBMl9eH0BP7oVCQKxSOJ6L3JUXL0wzs0IDweykAFKibt3qyXr01lMJ7HZeCASwMuuw7Uq16PmOiU1IMjH9LWfYIPS/hBomL6ktv98PG6oKS12bkrUAAAAASUVORK5CYII=" style="width:128px;height:128px;left:0px;top:0px;filter:brightness(1);transform-origin:64px 64px;transform:rotate(180deg);"/>
+    </div><div class="face-clip" data-face="north"  style="left:-64px;top:-8px;width:128px;height:16px;transform:translate3d(0px,56px,-64px) rotateY(180deg);">
+      <img class="face-texture" alt="north face block/lectern_base" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAG1BMVEW4lF+1jVCmgk1nUCx+YjeWdEF+GhqaIyPBn2pPuI4fAAAAaElEQVR42kWMQY4DQQyEgFHv+v8f7ijWSOGA5UMBMl9eH0BP7oVCQKxSOJ6L3JUXL0wzs0IDweykAFKibt3qyXr01lMJ7HZeCASwMuuw7Uq16PmOiU1IMjH9LWfYIPS/hBomL6ktv98PG6oKS12bkrUAAAAASUVORK5CYII=" style="width:128px;height:128px;left:0px;top:-112px;filter:brightness(0.8);transform-origin:64px 120px;transform:rotate(0deg);"/>
+    </div><div class="face-clip" data-face="east"  style="left:-64px;top:-8px;width:128px;height:16px;transform:translate3d(64px,56px,0px) rotateY(90deg);">
+      <img class="face-texture" alt="east face block/lectern_base" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAG1BMVEW4lF+1jVCmgk1nUCx+YjeWdEF+GhqaIyPBn2pPuI4fAAAAaElEQVR42kWMQY4DQQyEgFHv+v8f7ijWSOGA5UMBMl9eH0BP7oVCQKxSOJ6L3JUXL0wzs0IDweykAFKibt3qyXr01lMJ7HZeCASwMuuw7Uq16PmOiU1IMjH9LWfYIPS/hBomL6ktv98PG6oKS12bkrUAAAAASUVORK5CYII=" style="width:128px;height:128px;left:0px;top:-48px;filter:brightness(0.6);transform-origin:64px 56px;transform:rotate(0deg);"/>
+    </div></div><div class="element" style=""><div class="face-clip" data-face="north"  style="left:-32px;top:-52px;width:64px;height:104px;transform:translate3d(0px,-4px,-32px) rotateY(180deg);">
+      <img class="face-texture" alt="north face block/lectern_front" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAQlBMVEWWdEF+YjdnUCxBMRpfSSY9LA13MAdjKAW1ejF1jhFecg1OIgdHVBMxY6MqTnrOvym8FhaRERG4lF/Bn2q1jVCmgk12ZROUAAAAd0lEQVR42nXLWQ4CMQwE0XIyzMawJd33vyqRNfCDeHKkqGRTL6mWE39DlBhKUGoqP4EAojBeCsJnIIWRDYaaMC0Des3ztlfkJsmCx7pu+01yz4Ce87Idn5Any3U/7nw36L2NwYxghCRy3GxjmBL5B+OpDpNtybbfTdUI0OehAUMAAAAASUVORK5CYII=" style="width:128px;height:128px;left:0px;top:0px;filter:brightness(0.8);transform-origin:32px 52px;transform:rotate(0deg);"/>
+    </div><div class="face-clip" data-face="east"  style="left:-32px;top:-52px;width:64px;height:104px;transform:translate3d(32px,-4px,0px) rotateY(90deg);">
+      <img class="face-texture" alt="east face block/lectern_sides" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAFVBMVEWWdEGmgk21jVC4lF/Bn2pnUCx+YjftKceGAAAATklEQVR42o2M0QrAMAgDL7H6/588ZBU6+rJDCRwhFMhynwVFkQcU1AduImJFxI61sB3YE3ELJPXvgMx3W3IjshlHi7Oif+I0I8bpath6AGh0Aqg6itdLAAAAAElFTkSuQmCC" style="width:128px;height:128px;left:-36px;top:-44px;filter:brightness(0.6);transform-origin:68px 96px;transform:rotate(90deg) scaleY(-1);"/>
+    </div></div><div class="element" style="transform-origin:0 0 0;transform:translate3d(0px,0px,0px) rotateX(22.5deg) translate3d(0px,0px,0px);"><div class="face-clip" data-face="up"  style="left:-63.9px;top:-52px;width:127.8px;height:104px;transform:translate3d(0px,-64px,12px) rotateX(90deg);">
+      <img class="face-texture" alt="up face block/lectern_top" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAElBMVEW1jVCmgk24lF/Bn2p+YjeWdEHs6Un5AAAAX0lEQVR42gXBgXGDABADMNmQ/Qfu8a6UBwAAIkGCPAkAtle+q1OunvGTJEmS+CnVtGmqFGzn2+ekzJwTWCOMUuhA6YHGESNE3sk7KVn+7EnPxmx0L3aAgkiARCQFAPcP5TAnSXiMf9QAAAAASUVORK5CYII=" style="width:127.8px;height:128px;left:0px;top:-8px;filter:brightness(1);transform-origin:63.9px 60px;transform:rotate(180deg);"/>
+    </div><div class="face-clip" data-face="north"  style="left:-63.9px;top:-16px;width:127.8px;height:32px;transform:translate3d(0px,-48px,-40px) rotateY(180deg);">
+      <img class="face-texture" alt="north face block/lectern_sides" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAFVBMVEWWdEGmgk21jVC4lF/Bn2pnUCx+YjftKceGAAAATklEQVR42o2M0QrAMAgDL7H6/588ZBU6+rJDCRwhFMhynwVFkQcU1AduImJFxI61sB3YE3ELJPXvgMx3W3IjshlHi7Oif+I0I8bpath6AGh0Aqg6itdLAAAAAElFTkSuQmCC" style="width:127.8px;height:128px;left:0px;top:0px;filter:brightness(0.8);transform-origin:63.9px 16px;transform:rotate(0deg);"/>
+    </div><div class="face-clip" data-face="east"  style="left:-52px;top:-16px;width:104px;height:32px;transform:translate3d(63.9px,-48px,12px) rotateY(90deg);">
+      <img class="face-texture" alt="east face block/lectern_sides" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAFVBMVEWWdEGmgk21jVC4lF/Bn2pnUCx+YjftKceGAAAATklEQVR42o2M0QrAMAgDL7H6/588ZBU6+rJDCRwhFMhynwVFkQcU1AduImJFxI61sB3YE3ELJPXvgMx3W3IjshlHi7Oif+I0I8bpath6AGh0Aqg6itdLAAAAAElFTkSuQmCC" style="width:128px;height:128px;left:0px;top:-32px;filter:brightness(0.6);transform-origin:52px 48px;transform:rotate(0deg);"/>
+    </div></div></div>
+    </div></div></div>
+
+<script>(()=>{
+const images=[...document.querySelectorAll('[data-mc-frames]:not([data-mc-animation-next])')];
+if(!images.length||!Element.prototype.animate)return;
+const position=(element,index)=>{
+  const columns=Number(element.dataset.mcColumns),width=Number(element.dataset.mcFrameWidth),height=Number(element.dataset.mcFrameHeight);
+  const left=Number(element.dataset.mcBaseLeft)-(index%columns)*width;
+  const top=Number(element.dataset.mcBaseTop)-Math.floor(index/columns)*height;
+  return element instanceof HTMLImageElement?{left:left+'px',top:top+'px'}:{backgroundPosition:left+'px '+top+'px'};
+};
+for(const image of images){
+  const frames=JSON.parse(image.dataset.mcFrames);
+  const durations=frames.map(frame=>frame.time*50),total=durations.reduce((sum,duration)=>sum+duration,0);
+  let elapsed=0;
+  const keyframes=frames.map(frame=>{
+    const keyframe={...position(image,frame.index),offset:elapsed/total,easing:'steps(1,end)'};
+    elapsed+=frame.time*50;
+    return keyframe;
+  });
+  keyframes.push({...position(image,frames[0].index),offset:1});
+  image.animate(keyframes,{duration:total,iterations:Infinity});
+  const overlay=image.nextElementSibling;
+  if(overlay?.hasAttribute('data-mc-animation-next')){
+    let offset=0;
+    const opacityFrames=[{opacity:0,offset:0}];
+    const overlayPositions=frames.map((frame,index)=>{
+      const duration=durations[index];
+      opacityFrames.push({opacity:1,offset:(offset+duration)/total});
+      offset+=duration;
+      if(index+1<frames.length)opacityFrames.push({opacity:0,offset:offset/total});
+      const next=frames[(index+1)%frames.length].index;
+      return {...position(overlay,next),offset:(offset-duration)/total,easing:'steps(1,end)'};
+    });
+    overlayPositions.push({...position(overlay,frames[1%frames.length].index),offset:1});
+    opacityFrames.push({opacity:0,offset:1});
+    overlay.animate(overlayPositions,{duration:total,iterations:Infinity});
+    if(image.dataset.mcInterpolate==='true')overlay.animate(opacityFrames,{duration:total,iterations:Infinity});
+  }
+}
+})();</script>
+</body></html>

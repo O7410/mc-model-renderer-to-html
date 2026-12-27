@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft Item Model → HTML</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#e8ebf1;background:#15181e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px;background:#15181e}
+main{max-width:1180px;margin:0 auto}.top{margin-bottom:24px}.top h1{font-size:26px;margin:0 0 7px}.top p{color:#a9b2c0;margin:0;max-width:800px;line-height:1.5}
+.panel{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:18px;align-items:stretch}
+.card{background:#20252e;border:1px solid #39414e;border-radius:13px;padding:17px;min-width:0;box-shadow:0 12px 30px #0003}
+label{display:block;font-weight:650;font-size:13px;margin:13px 0 6px;color:#dce3ee}input[type=text],textarea{width:100%;background:#13171d;color:#edf1f7;border:1px solid #414b5a;border-radius:8px;padding:10px;font:13px ui-monospace,monospace}input[type=file]{width:100%;font-size:13px;color:#c5cbd5}
+small,.hint{font-size:12px;color:#9aa5b5;line-height:1.5}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button{border:1px solid #536178;background:#334255;color:white;padding:9px 13px;border-radius:8px;font-weight:650;cursor:pointer}button.primary{background:#266b51;border-color:#398867}button:disabled{opacity:.45;cursor:not-allowed}
+#status{white-space:pre-wrap;color:#cbd6e6;font-size:12px;margin-top:12px;min-height:18px}.preview{display:grid;grid-template-rows:1fr auto;gap:12px}.preview-box{min-height:320px;display:grid;place-items:center;background:#242a34;border:1px solid #434c5c;border-radius:10px;overflow:hidden}.preview-box iframe{border:0;width:256px;height:256px;background:transparent}textarea#output{height:230px;resize:vertical}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+@media(max-width:830px){.panel{grid-template-columns:1fr}body{padding:14px}.preview-box{min-height:280px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><h1>Minecraft item model → standalone HTML</h1><p>Load a resource-pack folder, choose an item definition or raw model, and generate self-contained HTML. Face textures are embedded as image elements and positioned with CSS 3D transforms. <a href="./examples/all-items.html">Browse the generated Minecraft item catalog</a>.</p></header>
+  <div class="panel">
+    <section class="card">
+      <label for="pack">Resource-pack folder (select the pack root)</label>
+      <input id="pack" type="file" webkitdirectory multiple>
+      <div class="hint">The folder should contain <code>assets/&lt;namespace&gt;/items</code>, <code>models</code>, and <code>textures</code>. Vanilla assets are inside the version JAR after extraction.</div>
+      <label for="kind">Identifier type</label>
+      <select id="kind" style="width:100%;padding:10px;border-radius:8px;background:#13171d;color:#edf1f7;border:1px solid #414b5a"><option value="item">Item definition (assets/&lt;namespace&gt;/items)</option><option value="model">Raw model (assets/&lt;namespace&gt;/models)</option></select>
+      <label for="identifier">Identifier</label><input id="identifier" type="text" value="minecraft:diamond_sword" spellcheck="false">
+      <label for="props">Dispatch properties (optional)</label><textarea id="props" rows="4" placeholder="minecraft:using_item=true&#10;minecraft:charge=0.7"></textarea>
+      <div class="hint">One <code>property=value</code> per line. Used by condition, select, and range_dispatch item model nodes.</div>
+      <div class="btns"><button id="render" class="primary" disabled>Render item</button><button id="download" disabled>Download HTML</button></div>
+      <div id="status">Choose a resource-pack directory to begin.</div>
+    </section>
+    <section class="card preview">
+      <div><label style="margin-top:0">Preview</label><div class="preview-box"><iframe id="preview" title="Rendered item preview" sandbox="allow-same-origin"></iframe></div></div>
+      <div><label for="output">Generated HTML</label><textarea id="output" spellcheck="false" placeholder="Generated standalone HTML will appear here…"></textarea></div>
+    </section>
+  </div>
+</main>
+<script type="module">
+import { MinecraftItemHtmlRenderer } from './src/renderer-core.mjs';
+const packInput=document.querySelector('#pack'), renderBtn=document.querySelector('#render'), downloadBtn=document.querySelector('#download');
+const status=document.querySelector('#status'), output=document.querySelector('#output'), preview=document.querySelector('#preview');
+let packFiles=new Map(), lastHtml='';
+function parseProps(text){const out={};for(const line of text.split(/\r?\n/)){const s=line.trim();if(!s||s.startsWith('#'))continue;const i=s.indexOf('=');if(i<1)continue;const k=s.slice(0,i).trim(),v=s.slice(i+1).trim();out[k]=v==='true'?true:v==='false'?false:(v!==''&&Number.isFinite(Number(v))?Number(v):v);}return out;}
+packInput.addEventListener('change',async()=>{
+  packFiles=new Map();status.textContent='Reading resource pack…';renderBtn.disabled=true;downloadBtn.disabled=true;
+  for(const f of packInput.files){const p=f.webkitRelativePath.split('/').slice(1).join('/');if(!p.startsWith('assets/'))continue;
+    if(p.endsWith('.json')||p.endsWith('.mcmeta'))packFiles.set(p,await f.text());
+    else if(p.endsWith('.png')){const b=new Uint8Array(await f.arrayBuffer());let bin='';for(let i=0;i<b.length;i+=32768)bin+=String.fromCharCode(...b.subarray(i,i+32768));const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);packFiles.set(p,{base64:btoa(bin),width:dv.getUint32(16),height:dv.getUint32(20)});}
+  }
+  const n=[...packFiles.keys()].filter(k=>k.endsWith('.json')).length, t=[...packFiles.keys()].filter(k=>k.endsWith('.png')).length;
+  status.textContent=`Loaded ${n} JSON files and ${t} PNG textures.`;renderBtn.disabled=false;
+});
+renderBtn.addEventListener('click',()=>{
+  try{
+    const kind=document.querySelector('#kind').value,id=document.querySelector('#identifier').value.trim();
+    const renderer=new MinecraftItemHtmlRenderer(packFiles,{properties:parseProps(document.querySelector('#props').value)});
+    lastHtml=renderer.render(kind==='item'?{item:id}:{model:id});output.value=lastHtml;preview.srcdoc=lastHtml;downloadBtn.disabled=false;
+    status.textContent=`Rendered ${id}. ${renderer.warnings.length?renderer.warnings.length+' note(s) — see the generated page footer.':'No renderer notes.'}`;
+  }catch(e){status.textContent='Render failed: '+e.message;console.error(e);}
+});
+downloadBtn.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastHtml],{type:'text/html'}));a.download='minecraft-item.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+</script>
+</body>
+</html>
