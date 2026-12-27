@@ -74,34 +74,22 @@ A helper script downloads the requested release directly from Mojang's version m
 
 Requirements: `curl`, `jq`, Java, and internet access. Vineflower's latest release page is linked in the project notes. The target game client itself requires Java 25 to run; Vineflower only needs a compatible Java runtime for the decompilation process.
 
-## Minecraft 26.4.1 oak-planks regression fixture
+## Vanilla oak-planks example
 
-`examples/oak-planks-pack` contains the exact vanilla 26.4.1 oak-planks item definition, model inheritance chain, `block/block` GUI transform, and oak-planks texture from the client assets supplied for this project. Render it with:
+`examples/oak-planks-pack` contains the vanilla 26.4.1 oak-planks item definition, model inheritance chain, `block/block` GUI transform, and texture. Render it with:
 
 ```bash
 node render-item.mjs --pack examples/oak-planks-pack \
   --item minecraft:oak_planks --out oak-planks.html
 ```
 
-A ready-to-open standalone result is included at `examples/oak-planks.html`. A software-projected reference preview (not a browser screenshot) is included at `examples/oak-planks-projection-preview.png`.
+A ready-to-open standalone result is included at `examples/oak-planks.html`, along with a software-projected reference preview at `examples/oak-planks-projection-preview.png`.
 
 `examples/lectern.html` is a standalone vanilla lectern render used to inspect multi-element geometry and rotated faces.
 
-## Coordinate system and vanilla compatibility fixes
+## Tests
 
-Minecraft's model space is Y-up, while CSS screen coordinates are Y-down. The renderer now explicitly converts between these bases. In particular:
-
-- `up` is anchored at `to[1]` (max Y), and `down` at `from[1]` (min Y), matching vanilla's `FaceInfo.UP`/`DOWN` vertex definitions.
-- Every face plane is offset by half its width and height so its CSS transform origin is the face center, not its top-left corner.
-- Faces pointing away from the orthographic GUI camera are omitted after composing GUI, item-definition, and element transforms; this matches the visible face set without depending on browser backface culling.
-- Reversed element bounds preserve the quad winding Minecraft derives from `from`/`to`, which is required for the inner faces in trial spawner and vault models.
-- GUI and item-definition transforms conjugate rotations into CSS coordinates. Display GUI translations are in sixteenths of a block (8 CSS pixels per unit); item-definition translations are in blocks (128 CSS pixels per block). The GUI Euler order matches vanilla `ItemTransform.apply`.
-- Item-definition transforms are applied to uncentered model coordinates before vanilla's final half-block center translation; composite bounds are then centered together for the preview.
-- Matrix-form item transforms are conjugated by the Y-axis reflection, and their block-unit translations are scaled to CSS pixels.
-- Default face UV orientation remains aligned with vanilla `FaceBakery.defaultFaceUV` and `CuboidFace` vertex ordering. UV coordinates address a logical 16×16 sprite regardless of the source PNG's pixel resolution.
-- Rotated face UVs swap the image axes for quarter turns and pivot around the selected crop center, keeping off-center crops correctly scaled and positioned.
-
-These fixes are covered by tests using both the synthetic cube fixture and the supplied vanilla 26.4.1 oak-planks resources. Run them from the project directory:
+Tests cover the synthetic cube fixture and the vanilla oak-planks example. Run them from the project directory:
 
 ```bash
 node tests/renderer.test.mjs
